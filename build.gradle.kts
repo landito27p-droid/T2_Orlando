@@ -16,5 +16,6 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+
 }
 
