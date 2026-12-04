@@ -16,6 +16,7 @@ public class ReservaHotelTest {
                 reserva.validarHabitacion("456")
         );
     }
+
     // TEST 2: Nombre con menos de 4 caracteres
     @Test
     void testNombreInvalido() {
@@ -24,6 +25,7 @@ public class ReservaHotelTest {
                 reserva.validarNombre("Ana")
         );
     }
+
     // TEST 3: Fecha anterior a la fecha actual
     @Test
     void testFechaInvalida() {
@@ -32,6 +34,7 @@ public class ReservaHotelTest {
                 reserva.validarFecha(LocalDate.now().minusDays(1))
         );
     }
+
     // TEST 4: Campos vacíos
     @Test
     void testCamposVacios() {
@@ -43,4 +46,16 @@ public class ReservaHotelTest {
         );
     }
 
+    // TEST 5: Registro exitoso
+    @Test
+    void testRegistroExitoso() {
+        assertEquals(
+                "El registro ha sido exitoso",
+                reserva.registrarHabitacion(
+                        "201",
+                        "Carlos",
+                        LocalDate.now().plusDays(5)
+                )
+        );
+    }
 }
