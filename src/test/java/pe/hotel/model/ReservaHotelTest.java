@@ -24,4 +24,13 @@ public class ReservaHotelTest {
                 reserva.validarNombre("Ana")
         );
     }
+    // TEST 3: Fecha anterior a la fecha actual
+    @Test
+    void testFechaInvalida() {
+        assertEquals(
+                "Debe ingresar una fecha valida",
+                reserva.validarFecha(LocalDate.now().minusDays(1))
+        );
+    }
+
 }
