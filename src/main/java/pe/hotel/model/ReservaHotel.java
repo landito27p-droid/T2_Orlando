@@ -18,5 +18,11 @@ public class ReservaHotel {
         }
         return "OK";
     }
-
+    public String validarFecha(LocalDate fecha) {
+        if (fecha == null ||
+                !fecha.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+        return "OK";
+    }
 }
