@@ -32,5 +32,15 @@ public class ReservaHotelTest {
                 reserva.validarFecha(LocalDate.now().minusDays(1))
         );
     }
+    // TEST 4: Campos vacíos
+    @Test
+    void testCamposVacios() {
+        assertEquals(
+                "Debe ingresar los datos requeridos",
+                reserva.registrarHabitacion(
+                        "", "Carlos", LocalDate.now().plusDays(2)
+                )
+        );
+    }
 
 }
