@@ -11,6 +11,7 @@ public class ReservaHotel {
         }
         return "OK";
     }
+
     public String validarNombre(String nombre) {
         if (nombre == null ||
                 !nombre.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}$")) {
@@ -18,11 +19,34 @@ public class ReservaHotel {
         }
         return "OK";
     }
+
     public String validarFecha(LocalDate fecha) {
         if (fecha == null ||
                 !fecha.isAfter(LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
         return "OK";
+    }
+    public String registrarHabitacion(
+            String habitacion,
+            String nombre,
+            LocalDate fecha
+    ) {
+        if (habitacion == null || habitacion.isBlank() ||
+                nombre == null || nombre.isBlank() ||
+                fecha == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+
+        String resultado = validarHabitacion(habitacion);
+        if (!resultado.equals("OK")) return resultado;
+
+        resultado = validarNombre(nombre);
+        if (!resultado.equals("OK")) return resultado;
+
+        resultado = validarFecha(fecha);
+        if (!resultado.equals("OK")) return resultado;
+
+        return "El registro ha sido exitoso";
     }
 }
