@@ -16,4 +16,12 @@ public class ReservaHotelTest {
                 reserva.validarHabitacion("456")
         );
     }
+    // TEST 2: Nombre con menos de 4 caracteres
+    @Test
+    void testNombreInvalido() {
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                reserva.validarNombre("Ana")
+        );
+    }
 }
