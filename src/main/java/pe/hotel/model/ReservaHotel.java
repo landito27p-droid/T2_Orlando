@@ -11,4 +11,12 @@ public class ReservaHotel {
         }
         return "OK";
     }
+    public String validarNombre(String nombre) {
+        if (nombre == null ||
+                !nombre.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}$")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+        return "OK";
+    }
+
 }
